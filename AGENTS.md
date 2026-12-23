@@ -1,6 +1,6 @@
 # Hướng dẫn cho AI agent làm việc trong repo này
 
-Robot hái trái cây, thi ngày **24/12/2026**. Người dùng viết tiếng Việt: **trả lời bằng tiếng Việt, ngắn, rõ**.
+Robot hái trái cây, thi ngày **24/12/2026**. Kho: <https://github.com/antutran/RBC> (riêng tư). Người dùng viết tiếng Việt: **trả lời bằng tiếng Việt, ngắn, rõ**.
 
 ## Cách làm việc
 

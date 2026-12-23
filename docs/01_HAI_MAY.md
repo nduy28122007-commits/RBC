@@ -10,7 +10,17 @@
 3. Tải code (đăng nhập GitHub khi cửa sổ hiện ra):
 
 ```powershell
-git clone https://github.com/TAI_KHOAN/RBC.git
+git clone https://github.com/antutran/RBC.git
+```
+
+Kho để **riêng tư**: máy B phải đăng nhập đúng tài khoản `antutran`. Muốn máy B (hoặc AI trên đó) commit được thì đặt tên một lần:
+
+```powershell
+git config --global user.name "Ten may B"
+```
+
+```powershell
+git config --global user.email "antutran@users.noreply.github.com"
 ```
 
 4. Driver nạp USB: đưa Black Pill vào chế độ nạp (giữ BOOT0, bấm NRST, thả BOOT0), mở **Zadig** (<https://zadig.akeo.ie>), chọn **STM32 BOOTLOADER**, cài **WinUSB**. Máy đã có STM32CubeProgrammer thì bỏ bước này. Có mạch ST-Link thì khỏi cần: `pio run -e stlink -t upload`.
