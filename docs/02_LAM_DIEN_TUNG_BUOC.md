@@ -36,33 +36,35 @@ Không có breadboard: cắm thẳng dây dupont cái vào chân Black Pill theo
 2. Chạy `2_nap.bat`.
 3. Bấm NRST một lần, chạy `3_giao_dien.bat`, mở `http://localhost:8000`.
 
-**Đạt khi:** giao diện hiện "Robot: COMx · thu-1.0". Cả 4 công tắc báo **CHẠM** và nút DỪNG báo **NHẤN** là đúng, vì chân đang hở.
+**Đạt khi:** giao diện hiện "Robot: COMx · thu-1.8". Chân đang hở thì 4 công tắc báo **nhả** (firmware đang đặt kiểu NO), nút DỪNG báo **NHẤN** là đúng.
 
 ## Bước 1 – 4 công tắc hành trình (chỉ USB, **không cần pin**)
 
-Nối **COM + NC**, chân **NO để trống**.
+Robot hiện tại đã **hàn chết vào NO** (23/12/2026), firmware đặt `CONG_TAC_NO true` trong `include/chan.h`: nối **COM + NO**, chân NC để trống.
+
+**Kiểu NO không phát hiện được đứt dây:** đứt dây thì mạch vẫn báo "nhả" và trục **không tự dừng**. Mỗi lần bật mạch, bấm tay đủ công tắc của trục, thấy "CHẠM" rồi mới cho trục chạy. Khi hàn lại sang NC thì đổi `CONG_TAC_NO` thành `false` và nạp lại.
 
 | Công tắc (vị trí) | Chân công tắc | Nối vào | Lỗ breadboard |
 |---|---|---|---|
-| **Z dưới** (gốc Z) | NC | chân **B0** | i14 |
+| **Z dưới** (gốc Z) | NO | chân **B0** | i14 |
 | | COM | GND | dải − dưới |
-| **Z trên** | NC | chân **B1** | i15 |
+| **Z trên** | NO | chân **B1** | i15 |
 | | COM | GND | dải − dưới |
-| **Y sau** (tay rút hết, gốc Y) | NC | chân **B10** | i17 |
+| **Y sau** (tay rút hết, gốc Y) | NO | chân **B10** | i17 |
 | | COM | GND | dải − dưới |
-| **Y trước** (tay vươn hết, phía cây) | NC | chân **A5** | i11 |
+| **Y trước** (tay vươn hết, phía cây) | NO | chân **A5** | i11 |
 | | COM | GND | dải − dưới |
 
 Điện trở 10 kΩ kéo lên (nên gắn vì dây trên xe dài): một chân vào lỗ j14, j15, j17, j11; chân kia vào dải + dưới (3V3). Thử trên bàn mà chưa gắn vẫn chạy.
 
-**Tìm chân COM, NC:** đồng hồ thang kêu bíp, cặp chân **kêu khi chưa bấm** là COM và NC. Không có đồng hồ: cứ cắm 2 chân rồi nhìn giao diện.
+**Tìm chân COM, NO:** đồng hồ thang kêu bíp, cặp chân **chỉ kêu khi bấm** là COM và NO. Không có đồng hồ: cứ cắm 2 chân rồi nhìn giao diện.
 
 | Giao diện báo | Nghĩa là |
 |---|---|
 | chưa bấm "nhả", bấm "CHẠM" | **đúng** |
-| chưa bấm "CHẠM", bấm "nhả" | đang cắm nhầm vào NO |
-| luôn "CHẠM" | đứt dây, hở GND, hoặc sai chân |
-| luôn "nhả" | 2 dây chạm nhau, hoặc NC chạm GND |
+| chưa bấm "CHẠM", bấm "nhả" | đang nối vào NC mà firmware đặt kiểu NO |
+| luôn "nhả" | đứt dây, hở GND, hoặc sai chân |
+| luôn "CHẠM" | 2 dây chạm nhau, hoặc NO chạm GND |
 
 **Đạt khi:** bấm từng công tắc, đúng ô đó sáng, không ô nào khác sáng. LED trên Black Pill cũng sáng khi có công tắc chạm.
 
@@ -133,7 +135,10 @@ Công tắc vi bước: **cả 3 OFF** (1/8 bước). Cắm TMC2209 theo chữ i
 Thử: đưa bàn Z vào giữa cột, "Cho phép", chọn 1 mm, bấm "▲ Lên".
 
 - Đi **xuống** thay vì lên → sửa `Z_DAO_CHIEU` trong `include/chan.h` thành `true`, nạp lại. Trục Y: `Y_DAO_CHIEU`.
+- Trục Z đã đảo ngày 23/12/2026 (`Z_DAO_CHIEU true`).
 - Trong lúc trục đang chạy, bấm tay công tắc của trục đó → phải dừng ngay. **Thử điều này trước khi cho đi gần công tắc.**
+
+**Chạy hết hành trình:** bấm tay thử 2 công tắc của trục, "Cho phép", rồi "▶ Z đi rồi về" hoặc "▶ Y đi rồi về": trục đi hết hành trình, về gốc rồi dừng. Tích "Lặp lại" thì chạy mãi. Tốc độ và gia tốc chỉnh riêng từng trục (Z tối đa 400 mm/s, Y tối đa 600 mm/s); lượt đầu sau khi bật mạch tối đa 40 mm/s để dò hai đầu. Y quay đầu ở 362 mm. Tăng tốc độ từng nấc, nghe động cơ trượt bước (kêu rè, đứng) thì giảm lại. Giữ trang web hiện trên màn hình, che khuất lâu thì động cơ tự khóa.
 
 ## Bước 8 – Động cơ bánh (kê bánh hổng khỏi mặt đất)
 
@@ -144,7 +149,7 @@ Thử: đưa bàn Z vào giữa cột, "Cho phép", chọn 1 mm, bấm "▲ Lên
 | VM / GND | J2 / J1 | J2 / J1 |
 | OUT1 / OUT2 | 2 dây động cơ | 2 dây động cơ |
 
-Động cơ **12 V** chạy pin 24 V: firmware khóa PWM 45 %, **không nối thẳng động cơ vào pin**. Giữ nút "Tiến"; quay ngược thì đổi `TRAI_DAO_CHIEU` / `PHAI_DAO_CHIEU`.
+Động cơ **12 V** chạy pin 24 V: firmware khóa PWM 45 %, **không nối thẳng động cơ vào pin**. Dây IN1/IN2 phải cắm chắc: tuột một dây lúc đang chạy thì động cơ có thể nhận đủ 24 V. Đo OUT1–OUT2 không được quá 12 V. Giữ nút "Tiến"; quay ngược thì đổi `TRAI_DAO_CHIEU` / `PHAI_DAO_CHIEU`.
 
 ## Bước 9 – Webcam
 

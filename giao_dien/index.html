@@ -5,37 +5,56 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Robot XYZ — theo dõi trực tiếp</title>
 <style>
-:root{--nen:#0f1419;--the:#1a222c;--vien:#2c3947;--chu:#e8eef4;--mo:#8b9bab;--bat:#ff8a1f;--tot:#2fbf71;--do:#e5484d;--xanh:#3b9eff}
+:root{--nen:#eef1f4;--the:#fff;--vien:#d5dbe2;--chu:#1d2733;--mo:#5d6b7a;--bat:#d95f00;--tot:#1d8a4a;--do:#d3222a;--xanh:#1f6fd1}
 *{box-sizing:border-box}
-body{margin:0;font:15px/1.45 "Segoe UI",system-ui,sans-serif;background:var(--nen);color:var(--chu)}
-header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--vien);position:sticky;top:0;background:var(--nen);z-index:5}
-header h1{font-size:18px;margin:0 8px 0 0}
-.nhan{padding:3px 10px;border-radius:99px;background:var(--the);border:1px solid var(--vien);font-size:13px}
-.nhan.tot{border-color:var(--tot);color:var(--tot)} .nhan.loi{border-color:var(--do);color:#ff9a9d}
-#stop{margin-left:auto;background:var(--do);color:#fff;border:0;border-radius:8px;font-weight:700;font-size:16px;padding:10px 22px;cursor:pointer}
-main{display:grid;grid-template-columns:minmax(320px,1.1fr) minmax(320px,1fr);gap:14px;padding:14px 16px;max-width:1300px;margin:auto}
-@media(max-width:820px){main{grid-template-columns:1fr}}
-section{background:var(--the);border:1px solid var(--vien);border-radius:10px;padding:12px 14px;margin-bottom:14px}
-h2{font-size:14px;margin:0 0 10px;color:var(--mo);text-transform:uppercase;letter-spacing:.06em}
-.luoi{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
-.o{border:2px solid var(--vien);border-radius:8px;padding:8px 10px;transition:background .08s,border-color .08s}
-.o b{display:block} .o .tt{font-size:22px;font-weight:700;color:var(--mo)} .o small{color:var(--mo);display:block}
-.o.on{background:#3a2a14;border-color:var(--bat)} .o.on .tt{color:var(--bat)}
-.cu{opacity:.35}
-#canhbao{display:none;border:1px solid var(--bat);background:#33240f;border-radius:8px;padding:8px 12px;margin-bottom:10px}
-svg{width:100%;height:auto;display:block}
-svg text{fill:var(--chu);font:13px "Segoe UI",sans-serif}
-svg .phu{fill:var(--mo);font-size:11px}
-svg .ct{fill:#0f1419;stroke:var(--mo);stroke-width:2} svg .ct.on{fill:var(--bat);stroke:#fff}
-button.nut{background:#263241;color:var(--chu);border:1px solid var(--vien);border-radius:8px;padding:9px 14px;cursor:pointer;font:inherit;user-select:none;touch-action:none}
-button.nut:active{background:var(--xanh)}
-button.nut:disabled{opacity:.4;cursor:default}
-.hang{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
-.hang>b{min-width:90px}
-#arm{font-weight:700} #arm.on{background:#5a3a10;border-color:var(--bat)}
-input[type=range]{flex:1;min-width:120px}
-#log{max-height:230px;overflow:auto;font:13px/1.5 Consolas,monospace;margin:0;padding:0;list-style:none}
-#log li{border-bottom:1px solid var(--vien);padding:2px 0}
+html,body{height:100%}
+body{margin:0;font:14px/1.45 "Segoe UI",system-ui,sans-serif;background:var(--nen);color:var(--chu);display:flex;flex-direction:column}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 14px;background:var(--the);border-bottom:1px solid var(--vien);position:sticky;top:0;z-index:5}
+header h1{font-size:17px;margin:0 6px 0 0}
+.nhan{padding:2px 10px;border-radius:99px;border:1px solid var(--vien);font-size:13px}
+.nhan:empty{display:none}
+.nhan.tot{border-color:var(--tot);color:var(--tot)} .nhan.loi{border-color:var(--do);color:var(--do)}
+#stop{margin-left:auto;background:var(--do);color:#fff;border:0;border-radius:8px;font:700 16px "Segoe UI",sans-serif;padding:10px 22px;cursor:pointer}
+main{flex:1;min-height:0;display:grid;grid-template-columns:270px minmax(0,1fr) 316px}
+.cot{overflow:auto;background:var(--the);padding:4px 14px 14px}
+.cot:first-child{border-right:1px solid var(--vien)} .cot:last-child{border-left:1px solid var(--vien)}
+section{padding:10px 0;border-bottom:1px solid var(--vien)} section:last-child{border-bottom:0}
+h2{font-size:14px;margin:0 0 6px}
+small,.mo{color:var(--mo);font-size:12.5px}
+.o{display:grid;grid-template-columns:14px 1fr auto;gap:0 8px;align-items:center;padding:5px 6px;border-radius:6px}
+.o::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid #a9b4c0}
+.o b{font-weight:600} .o .tt{font-weight:700;color:var(--mo)} .o small{grid-column:2/4}
+.o.on{background:#fdebdc} .o.on::before{background:var(--bat);border-color:var(--bat)} .o.on .tt{color:var(--bat)}
+.cu{opacity:.45}
+#canhbao{display:none;background:#fdebdc;color:#7a3500;border-radius:6px;padding:8px 10px;margin:6px 0}
+#khung3d{position:relative;min-width:0;min-height:0;overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab} #cv:active{cursor:grabbing}
+#nhan3d{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#nhan3d svg{position:absolute;inset:0;width:100%;height:100%}
+#nhan3d line{stroke:#5d6b7a;stroke-width:1} #nhan3d line.on{stroke:var(--bat);stroke-width:2}
+#nhan3d span{position:absolute;left:0;top:0;background:#fff;border:1px solid #a9b4c0;border-radius:5px;padding:1px 7px;font-size:12.5px;white-space:nowrap}
+#nhan3d span.on{background:var(--bat);border-color:var(--bat);color:#fff;font-weight:700}
+#bao3d{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:80%;text-align:center;color:var(--mo)}
+#lop{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;pointer-events:none}
+#so{background:rgba(255,255,255,.9);border:1px solid var(--vien);border-radius:8px;padding:6px 12px;font-variant-numeric:tabular-nums}
+#so div{display:flex;gap:10px;align-items:baseline} #so b{min-width:52px;font-weight:600} #so output{font-size:17px;font-weight:700;min-width:84px;text-align:right}
+#tb{display:none;border-radius:8px;padding:6px 12px;font-weight:600;background:#fff;border:1px solid var(--do);color:var(--do)}
+#tb.dien{border-color:var(--xanh);color:var(--xanh)}
+#goc{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;justify-content:center}
+#goc label{background:#fff;border:1px solid var(--vien);border-radius:7px;padding:5px 9px;cursor:pointer}
+button.nut{background:#f7f9fb;color:var(--chu);border:1px solid #c3ccd6;border-radius:7px;padding:6px 11px;cursor:pointer;font:inherit;user-select:none;touch-action:none}
+button.nut:hover{background:#e9eef4} button.nut:active{background:var(--xanh);color:#fff}
+button.nut:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--xanh);outline-offset:2px}
+.hang{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:7px 0}
+.hang>b{min-width:74px;font-weight:600}
+#arm{font-weight:700;flex:1} #arm.on{background:var(--bat);border-color:var(--bat);color:#fff}
+input[type=range]{flex:1;min-width:90px}
+#log{max-height:200px;overflow:auto;font-size:12.5px;margin:0;padding:0;list-style:none}
+#log li{padding:2px 0}
+@media(max-width:1000px){
+  html,body{height:auto} main{display:flex;flex-direction:column} #khung3d{order:-1;height:58vh;flex:none} .cot{border:0!important;overflow:visible}
+}
 </style>
 </head>
 <body>
@@ -47,78 +66,96 @@ input[type=range]{flex:1;min-width:120px}
   <button id="stop" title="Phím cách hoặc Esc">■ DỪNG HẾT</button>
 </header>
 <main>
-<div>
+<div class="cot">
   <section>
-    <h2>Robot đang thế nào</h2>
+    <h2>Công tắc hành trình</h2>
     <div id="canhbao"></div>
-    <svg viewBox="0 0 560 430" id="hinh" aria-label="Sơ đồ robot nhìn ngang">
-      <!-- cột Z -->
-      <rect x="140" y="30" width="26" height="320" fill="#465566"/>
-      <!-- đế và bánh -->
-      <rect x="70" y="350" width="230" height="20" fill="#465566"/>
-      <circle cx="105" cy="385" r="17" fill="#222b35" stroke="#8b9bab" stroke-width="3"/>
-      <circle cx="265" cy="385" r="17" fill="#222b35" stroke="#8b9bab" stroke-width="3"/>
-      <text x="105" y="420" text-anchor="middle" id="s_bl">trái 0%</text>
-      <text x="265" y="420" text-anchor="middle" id="s_br">phải 0%</text>
-      <!-- công tắc Z -->
-      <circle class="ct" id="s1" cx="153" cy="30" r="13"/><text x="128" y="28" text-anchor="end">Z trên</text><text class="phu" x="128" y="42" text-anchor="end">NC → B1</text>
-      <circle class="ct" id="s0" cx="153" cy="338" r="13"/><text x="128" y="336" text-anchor="end">Z dưới</text><text class="phu" x="128" y="350" text-anchor="end">NC → B0</text>
-      <!-- bàn Z + thanh Y -->
-      <rect x="120" y="165" width="70" height="70" rx="6" fill="#33404f" stroke="#8b9bab"/>
-      <rect x="95" y="190" width="370" height="20" fill="#5a6b7e"/>
-      <circle class="ct" id="s2" cx="105" cy="200" r="13"/><text x="80" y="194" text-anchor="end">Y sau</text><text class="phu" x="80" y="208" text-anchor="end">NC → B10</text>
-      <circle class="ct" id="s3" cx="215" cy="200" r="13"/><text x="232" y="172">Y trước</text><text class="phu" x="232" y="186">NC → A5</text>
-      <!-- ngàm -->
-      <g stroke="#8b9bab" stroke-width="7" fill="none"><path d="M465 200 l35 -24 l25 6"/><path d="M465 200 l35 24 l25 -6"/></g>
-      <circle class="ct" id="s7" cx="497" cy="200" r="11"/><text x="497" y="250" text-anchor="middle">trái trong ngàm</text>
-      <text class="phu" x="497" y="265" text-anchor="middle">cảm biến → A0</text>
-      <text x="200" y="120" id="s_z">Z: 0,0 mm</text>
-      <text x="330" y="225" id="s_y">Y: 0,0 mm</text>
-      <text x="465" y="160" id="s_sv">servo: thả</text>
-    </svg>
-    <small style="color:var(--mo)">Z, Y là quãng đã đi tính từ lúc cấp điện hoặc bấm “Xóa bộ đếm”, chưa phải vị trí thật.</small>
+    <div id="ds_ct"></div>
+  </section>
+  <section>
+    <h2>Nút bấm và cảm biến</h2>
+    <div id="ds_nut"></div>
+  </section>
+  <section>
+    <h2>Encoder bánh (xung)</h2>
+    <div class="hang">trái <b id="el">0</b> phải <b id="er">0</b></div>
+    <button class="nut dk" data-lenh="RESET">Xóa bộ đếm</button>
   </section>
   <section>
     <h2>Nhật ký</h2>
     <ul id="log"></ul>
   </section>
 </div>
-<div>
-  <section>
-    <h2>Công tắc hành trình (COM → GND, NC → chân)</h2>
-    <div class="luoi" id="ds_ct"></div>
-  </section>
-  <section>
-    <h2>Nút bấm và cảm biến</h2>
-    <div class="luoi" id="ds_nut"></div>
-    <div class="hang"><b>Encoder trái</b><span id="el">0</span> xung &nbsp; <b>phải</b><span id="er">0</span> xung
-      <button class="nut dk" data-lenh="RESET">Xóa bộ đếm</button></div>
-  </section>
+<div id="khung3d">
+  <canvas id="cv" aria-label="Mô hình 3D robot"></canvas>
+  <div id="nhan3d"></div>
+  <div id="bao3d">Đang tải mô hình 3D…</div>
+  <div id="lop">
+    <div id="so">
+      <div><b>Trục Z</b><output id="s_z">—</output><small id="s_zk"></small></div>
+      <div><b>Trục Y</b><output id="s_y">—</output><small id="s_yk"></small></div>
+      <div><b>Servo</b><output id="s_sv">—</output></div>
+      <div><b>Bánh</b><output id="s_b">—</output><small>trái / phải</small></div>
+    </div>
+    <div id="tb"></div>
+  </div>
+  <div id="goc">
+    <button class="nut" data-goc="3D">Toàn robot</button><button class="nut" data-goc="Trước">Trước</button><button class="nut" data-goc="Bên">Bên</button><button class="nut" data-goc="Trên">Trên</button><button class="nut" data-goc="Bàn Z">Bàn Z</button><button class="nut" data-goc="Ngàm">Ngàm</button>
+    <label><input type="checkbox" id="cknhan" checked> Tên công tắc</label>
+    <button class="nut" id="dien" title="Chỉ diễn trên hình, robot thật không chạy">▶ Diễn thử trên hình</button>
+  </div>
+</div>
+<div class="cot">
   <section>
     <h2>Chạy thử động cơ</h2>
-    <div class="hang"><button class="nut dk" id="arm">Cho phép chạy động cơ</button><span id="armtt">đang khóa</span></div>
+    <div class="hang"><button class="nut dk" id="arm">Cho phép chạy động cơ</button></div>
+    <small id="armtt">Động cơ đang khóa</small>
     <div class="hang"><b>Bước đi</b>
-      <label><input type="radio" name="mm" value="1" checked> 1 mm</label>
-      <label><input type="radio" name="mm" value="5"> 5 mm</label>
-      <label><input type="radio" name="mm" value="10"> 10 mm</label>
-      <small>(giữ nút để đi liên tục)</small></div>
+      <label><input type="radio" name="mm" value="1" checked> 1</label>
+      <label><input type="radio" name="mm" value="5"> 5</label>
+      <label><input type="radio" name="mm" value="10"> 10 mm</label></div>
+    <small>Giữ nút để đi liên tục, nhả là dừng.</small>
     <div class="hang"><b>Trục Z</b><button class="nut dk mv" data-truc="Z" data-huong="1">▲ Lên</button><button class="nut dk mv" data-truc="Z" data-huong="-1">▼ Xuống</button></div>
     <div class="hang"><b>Trục Y</b><button class="nut dk mv" data-truc="Y" data-huong="-1">◀ Rút vào</button><button class="nut dk mv" data-truc="Y" data-huong="1">Vươn ra ▶</button></div>
-    <div class="hang"><b>Servo ngàm</b><input type="range" min="0" max="180" value="90" id="sv" class="dk"><span id="svv">90°</span>
-      <button class="nut dk" id="svgo">Đặt góc</button><button class="nut dk" data-lenh="S OFF">Thả</button></div>
-    <div class="hang"><b>Tốc bánh</b><input type="range" min="10" max="45" value="25" id="pwm" class="dk"><span id="pwmv">25%</span></div>
-    <div class="hang"><b>Bánh trái</b><button class="nut dk bx" data-banh="L" data-huong="1">Tiến</button><button class="nut dk bx" data-banh="L" data-huong="-1">Lùi</button>
-      <b>Bánh phải</b><button class="nut dk bx" data-banh="R" data-huong="1">Tiến</button><button class="nut dk bx" data-banh="R" data-huong="-1">Lùi</button></div>
+  </section>
+  <section>
+    <h2>Chạy hết hành trình</h2>
+    <div class="hang"><button class="nut dk tc" data-truc="Z">▶ Z đi rồi về</button><button class="nut dk tc" data-truc="Y">▶ Y đi rồi về</button></div>
+    <div id="tcbao" style="color:#c2410c;font-weight:600"></div>
+    <div class="hang"><b>Tốc độ Z</b><input type="range" min="10" max="400" step="10" value="200" class="dk td" data-truc="Z" aria-label="Tốc độ trục Z"><span>200 mm/s</span></div>
+    <div class="hang"><b>Tăng tốc Z</b><input type="range" min="100" max="3000" step="100" value="500" class="dk gt" data-truc="Z" aria-label="Gia tốc trục Z"><span>500 mm/s²</span></div>
+    <div class="hang"><b>Tốc độ Y</b><input type="range" min="10" max="600" step="10" value="400" class="dk td" data-truc="Y" aria-label="Tốc độ trục Y"><span>400 mm/s</span></div>
+    <div class="hang"><b>Tăng tốc Y</b><input type="range" min="200" max="6000" step="200" value="2000" class="dk gt" data-truc="Y" aria-label="Gia tốc trục Y"><span>2000 mm/s²</span></div>
+    <div class="hang"><label><input type="checkbox" id="lap" class="dk"> Lặp lại tới khi bấm dừng</label></div>
+    <small>Bấm một lần: đi hết hành trình, tự về gốc rồi dừng. Lượt đầu chạy chậm (tối đa 40 mm/s) để dò hai đầu. Bấm tay thử 2 công tắc của trục trước.</small>
+  </section>
+  <section>
+    <h2>Servo ngàm</h2>
+    <div class="hang"><input type="range" min="0" max="180" value="90" id="sv" class="dk" aria-label="Góc servo"><span id="svv">90°</span></div>
+    <div class="hang"><button class="nut dk" id="svgo">Đặt góc</button><button class="nut dk" data-lenh="S OFF">Thả</button></div>
+  </section>
+  <section>
+    <h2>Bánh xe</h2>
+    <div class="hang"><b>Tốc độ</b><input type="range" min="10" max="45" value="25" id="pwm" class="dk" aria-label="Tốc độ bánh"><span id="pwmv">25%</span></div>
+    <div class="hang"><b>Bánh trái</b><button class="nut dk bx" data-banh="L" data-huong="1">Tiến</button><button class="nut dk bx" data-banh="L" data-huong="-1">Lùi</button></div>
+    <div class="hang"><b>Bánh phải</b><button class="nut dk bx" data-banh="R" data-huong="1">Tiến</button><button class="nut dk bx" data-banh="R" data-huong="-1">Lùi</button></div>
+  </section>
+  <section>
+    <h2>Khớp hình với robot thật</h2>
+    <small>Kéo cho hình giống robot đang đứng. Chỉ đổi hình, robot không chạy. Khi trục chạy chạm công tắc, hình tự khớp chính xác.</small>
+    <div class="hang"><b>Độ cao Z</b><input type="range" min="0" max="970" value="400" class="dk khop" data-truc="Z" aria-label="Độ cao bàn Z"></div>
+    <div class="hang"><b>Độ vươn Y</b><input type="range" min="0" max="362" value="174" class="dk khop" data-truc="Y" aria-label="Độ vươn trục Y"></div>
   </section>
 </div>
 </main>
+<script src="/robot3d.js"></script>
 <script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const NGO = [
-  {ten:"Z dưới", chan:"NC → B0", on:"CHẠM", off:"nhả"},
-  {ten:"Z trên", chan:"NC → B1", on:"CHẠM", off:"nhả"},
-  {ten:"Y sau (rút hết)", chan:"NC → B10", on:"CHẠM", off:"nhả"},
-  {ten:"Y trước (vươn hết)", chan:"NC → A5", on:"CHẠM", off:"nhả"},
+  {ten:"Z dưới", chan:"NO → B0", on:"CHẠM", off:"nhả"},
+  {ten:"Z trên", chan:"NO → B1", on:"CHẠM", off:"nhả"},
+  {ten:"Y sau (rút hết)", chan:"NO → B10", on:"CHẠM", off:"nhả"},
+  {ten:"Y trước (vươn hết)", chan:"NO → A5", on:"CHẠM", off:"nhả"},
   {ten:"Nút CHẠY", chan:"NO → A2", on:"NHẤN", off:"nhả"},
   {ten:"Nút DỪNG", chan:"NC → A3", on:"NHẤN", off:"nhả"},
   {ten:"Nút VỀ GỐC", chan:"NO → A4", on:"NHẤN", off:"nhả"},
@@ -128,17 +165,24 @@ const TIN = {
   DA_DUNG:"Đã dừng hết.", DA_KHOA:"Đã khóa động cơ.", DA_CHO_PHEP:"Đã cho phép chạy động cơ.",
   CHUA_CHO_PHEP:"Chưa bấm “Cho phép chạy động cơ”.", NUT_DUNG:"Nút DỪNG đang nhấn (hoặc chưa cắm dây, đứt dây) nên động cơ bị khóa.",
   MAT_KET_NOI:"Mất lệnh từ máy tính, đã tự khóa động cơ.", DUNG_DO_CONG_TAC:"Vừa chạm công tắc hành trình, đã dừng trục.",
-  CONG_TAC_KHONG_NHA:"Đi thêm 5 mm mà công tắc vẫn chạm: kiểm tra chiều động cơ và dây công tắc.",
+  CONG_TAC_KHONG_NHA:"Đi 5 mm mà công tắc vẫn chạm: động cơ không đủ lực để rời ra (hoặc trục kẹt), chạy ngược chiều, hoặc dây công tắc chập.",
   DANG_CHAM_CONG_TAC:"Công tắc phía đó đang chạm, chỉ cho đi chiều ngược lại.", LENH_LA:"Mạch không hiểu lệnh (firmware cũ?).",
+  TU_CHAY:"Bắt đầu chạy hết hành trình.", TU_CHAY_DOI_CHIEU:"Tới cuối hành trình, đổi chiều.",
+  TRUOT_BUOC:"TRƯỢT BƯỚC: chạm công tắc lệch hơn 5 mm so với số đếm. Giảm tốc độ hoặc tăng tốc xuống một nấc.",
+  TU_CHAY_XONG:"Đã đi hết hành trình và về gốc, trục dừng.",
+  CHUA_THU_CONG_TAC:"Bấm tay thử cả 2 công tắc của trục này một lần (thấy “CHẠM”) rồi mới tự chạy được.",
+  NHAM_CONG_TAC:"Đã dừng: chạm công tắc ở phía ngược lại. Trục chạy ngược chiều, hoặc dây 2 công tắc bị tráo.",
+  QUA_HANH_TRINH:"Đã dừng: đi hết hành trình mà không gặp công tắc. Kiểm tra dây công tắc, hoặc động cơ trượt bước.",
 };
 NGO.forEach((n,i)=>{
   const d=document.createElement("div"); d.className="o"; d.id="o"+i;
-  d.innerHTML=`<b>${n.ten}</b><span class="tt">—</span><small>${n.chan}</small><small class="dem"></small>`;
+  d.innerHTML=`<b>${n.ten}</b><span class="tt">—</span><small>${n.chan}<span class="dem"></span></small>`;
   $(i<4?"#ds_ct":"#ds_nut").appendChild(d);
 });
 
+let daThu=[false,false,false,false], tMach=0;   // công tắc đã từng chạm từ lúc bật mạch
 let coQuyen=false, tCuoi=0, truoc=null, tinCu=null, trangThai=null;
-const so = v => (v/10).toFixed(1).replace(".",",");
+const so = v => v.toFixed(1).replace(".",",");
 function ghi(s){
   const li=document.createElement("li"); li.textContent=new Date().toLocaleTimeString("vi-VN")+"  "+s;
   $("#log").prepend(li); while($("#log").children.length>80) $("#log").lastChild.remove();
@@ -156,28 +200,54 @@ async function gui(lenh){
 function ve(d){
   tCuoi=Date.now(); trangThai=d;
   nhan($("#rb"), true, "Robot: "+d.cong+" · "+d.fw);
-  $$("main section").forEach(s=>s.classList.remove("cu"));
+  $$(".cot section").forEach(s=>s.classList.remove("cu"));
+  Robot3D.capNhat(d); thongBao();
   d.in.forEach((v,i)=>{
     const o=$("#o"+i); o.classList.toggle("on",!!v);
     o.querySelector(".tt").textContent=v?NGO[i].on:NGO[i].off;
-    o.querySelector(".dem").textContent="đã "+(i===7?"thấy":i<4?"chạm":"nhấn")+": "+d.cnt[i]+" lần";
+    o.querySelector(".dem").textContent=" · đã "+(i===7?"thấy":i<4?"chạm":"nhấn")+" "+d.cnt[i]+" lần";
     if(truoc && truoc[i]!==v) ghi(NGO[i].ten+": "+(v?NGO[i].on:NGO[i].off));
-    const s=$("#s"+i); if(s) s.classList.toggle("on",!!v);
   });
   truoc=d.in;
   const cb=$("#canhbao");
-  if(d.in.slice(0,4).every(v=>v)){ cb.style.display="block"; cb.textContent="Cả 4 công tắc đều báo CHẠM: chưa cắm dây, chưa nối GND, hoặc cắm nhầm NO. Đúng dây thì chưa bấm phải là “nhả”."; }
+  if(d.in.slice(0,4).every(v=>v)){ cb.style.display="block"; cb.textContent="Cả 4 công tắc đều báo CHẠM: dây tín hiệu chập GND, hoặc nối vào NC trong khi firmware đặt kiểu NO. Đúng dây thì chưa bấm phải là “nhả”."; }
   else cb.style.display="none";
   $("#el").textContent=d.el; $("#er").textContent=d.er;
-  $("#s_z").textContent="Z: "+so(d.z)+" mm"; $("#s_y").textContent="Y: "+so(d.y)+" mm";
-  $("#s_sv").textContent=d.sv<0?"servo: thả":"servo: "+d.sv+"°";
-  $("#s_bl").textContent="trái "+d.bl+"%"; $("#s_br").textContent="phải "+d.br+"%";
+  for(const t of ["z","y"]){
+    $("#s_"+t).textContent=so(d.vt[t])+" mm"; $("#s_"+t+"k").textContent=d.vt[t+"k"]?"đã khớp công tắc":"ước lượng";
+    const k=$('.khop[data-truc="'+t.toUpperCase()+'"]'); if(!(Date.now()-k.dangKeo<1000)) k.value=d.vt[t];   // đang kéo thì không giật lại
+  }
+  $("#s_sv").textContent=d.sv<0?"thả":d.sv+"°";
+  $("#s_b").textContent=d.bl+" / "+d.br+" %";
   $("#arm").classList.toggle("on",!!d.arm);
   $("#arm").textContent=d.arm?"Khóa động cơ":"Cho phép chạy động cơ";
-  $("#armtt").textContent=d.arm?"ĐANG CHO PHÉP":"đang khóa";
+  $("#armtt").textContent=d.arm?"ĐANG CHO PHÉP: đứng tránh trục và bánh":"Động cơ đang khóa";
+  $$(".tc").forEach((b,i)=>{ const c=!!(d.tc&&d.tc[i]); b.classList.toggle("on",c); b.textContent=(c?"■ Dừng ":"▶ ")+b.dataset.truc+(c?"":" đi rồi về"); });
+  if(d.t<tMach) daThu=daThu.map(()=>false);          // mạch khởi động lại
+  tMach=d.t; daThu=daThu.map((v,i)=>v||!!d.in[i]||d.cnt[i]>0);
+  const thieu=NGO.slice(0,4).filter((n,i)=>!daThu[i]).map(n=>n.ten);
+  $("#tcbao").textContent=!d.arm?"Chưa bấm “Cho phép chạy động cơ”.":thieu.length?"Còn phải bấm tay thử: "+thieu.join(", ")+". Trục có công tắc chưa thử thì chưa chạy được.":"";
+  $$(".gt").forEach((k,i)=>{ if(d.g && !(Date.now()-k.dangKeo<1000)){ k.value=d.g[i]; k.nextElementSibling.textContent=d.g[i]+" mm/s²"; } });
+  $$(".td").forEach((k,i)=>{ if(d.v && !(Date.now()-k.dangKeo<1000)){ k.value=d.v[i]; k.nextElementSibling.textContent=d.v[i]+" mm/s"; } });
   if(tinCu!==null && d.mid!==tinCu && d.msg) ghi(TIN[d.msg]||d.msg);
   tinCu=d.mid;
 }
+
+// ---- hình 3D
+function thongBao(){
+  const t=$("#tb"), dien=Robot3D.dangDien(), mat=Date.now()-tCuoi>1500;
+  t.className=dien?"dien":""; t.style.display=dien||mat?"block":"none";
+  t.textContent=dien?"Đang diễn trên hình, robot thật không chạy":"Chưa có tín hiệu từ mạch: hình không phải vị trí thật";
+  $("#dien").textContent=dien?"■ Dừng diễn":"▶ Diễn thử trên hình";
+}
+function matTin(){ $$(".cot section").forEach(s=>s.classList.add("cu")); Robot3D.matTinHieu(); thongBao(); }
+$$("[data-goc]").forEach(b=>b.onclick=()=>Robot3D.nhin(b.dataset.goc));
+$("#cknhan").onchange=e=>Robot3D.nhanTen(e.target.checked);
+$("#dien").onclick=()=>{ Robot3D.dien(); thongBao(); };
+$$(".khop").forEach(k=>{
+  let cho=null;
+  k.oninput=()=>{ k.dangKeo=Date.now(); if(!cho) cho=setTimeout(()=>{ cho=null; gui("KHOP "+k.dataset.truc+" "+Math.round(k.value)); },80); };
+});
 
 const es=new EventSource("/events");
 es.onopen=()=>nhan($("#mc"),true,"Máy chủ: đã nối");
@@ -189,10 +259,10 @@ es.onmessage=e=>{
     $("#quyen").textContent=(d.demo?"MÔ PHỎNG · ":"")+(coQuyen?"được điều khiển":"chỉ xem");
     $$(".dk").forEach(b=>b.disabled=!coQuyen);
   } else if(d.type==="state") ve(d);
-  else if(d.type==="link"){ nhan($("#rb"),false,"Robot: "+d.ly_do); tCuoi=0; }
+  else if(d.type==="link"){ nhan($("#rb"),false,"Robot: "+d.ly_do); tCuoi=0; matTin(); }
 };
 setInterval(()=>{
-  if(Date.now()-tCuoi>1500){ $$("main section").forEach(s=>s.classList.add("cu")); if($("#rb").classList.contains("tot")) nhan($("#rb"),false,"Robot: mất tín hiệu"); }
+  if(Date.now()-tCuoi>1500){ matTin(); if($("#rb").classList.contains("tot")) nhan($("#rb"),false,"Robot: mất tín hiệu"); }
 },500);
 setInterval(()=>{ if(trangThai && trangThai.arm) gui("P"); },400);
 
@@ -210,6 +280,9 @@ function giu(nut, lam, chuKy, treDau){
 addEventListener("pointerup",ngung); addEventListener("pointercancel",ngung); addEventListener("blur",ngung);
 $$(".mv").forEach(b=>giu(b,()=>{ dangTruc=b.dataset.truc; gui("J "+dangTruc+" "+(b.dataset.huong*$("input[name=mm]:checked").value)); },200,400));
 $$(".bx").forEach(b=>giu(b,()=>{ dangBanh=b.dataset.banh; gui("B "+dangBanh+" "+(b.dataset.huong*$("#pwm").value)); },150,0));
+$$(".tc").forEach((b,i)=>b.onclick=()=>gui("A "+b.dataset.truc+(trangThai&&trangThai.tc&&trangThai.tc[i]?" 0":$("#lap").checked?" 1":" 2")));
+$$(".gt").forEach(k=>k.oninput=()=>{ k.dangKeo=Date.now(); k.nextElementSibling.textContent=k.value+" mm/s²"; gui("G "+k.dataset.truc+" "+k.value); });
+$$(".td").forEach(k=>k.oninput=()=>{ k.dangKeo=Date.now(); k.nextElementSibling.textContent=k.value+" mm/s"; gui("V "+k.dataset.truc+" "+k.value); });
 $$("[data-lenh]").forEach(b=>b.onclick=()=>gui(b.dataset.lenh));
 $("#arm").onclick=()=>gui(trangThai&&trangThai.arm?"ARM 0":"ARM 1");
 $("#sv").oninput=e=>$("#svv").textContent=e.target.value+"°";
